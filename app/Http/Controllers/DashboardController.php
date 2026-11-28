@@ -11,9 +11,9 @@ class DashboardController extends Controller
     {
         $stats = [
             'kendaraan' => Kendaraan::count(),
-            'driver'    => 0, // ganti: Driver::count()
-            'paket'     => 0, // ganti: Paket::count()
-            'booking'   => 0, // kartu ke-4 (bebas, mis. Total Booking)
+            'driver'    => 0, 
+            'paket'     => 0, 
+            'booking'   => 0, 
         ];
 
         return view('admin.dashboard', compact('stats'));

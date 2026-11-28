@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KendaraanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,6 +20,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         Route::view('/paket-rental', 'admin.placeholder', ['title' => 'Paket Rental'])->name('paket.index');
         Route::view('/settings', 'admin.placeholder', ['title' => 'Settings'])->name('settings');
         Route::view('/kontak', 'admin.placeholder', ['title' => 'Kontak'])->name('kontak');
+
+
+        //Route Kendaraan
+        Route::get('/kendaraan/create', [KendaraanController::class, 'create'])->name('kendaraan.create');
+        Route::post('/kendaraan', [KendaraanController::class, 'store'])->name('kendaraan.store');
     });
 
 Route::middleware(['auth', 'role:user'])->group(function () {

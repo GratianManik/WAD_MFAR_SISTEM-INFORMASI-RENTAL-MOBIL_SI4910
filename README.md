@@ -134,7 +134,8 @@ Dokumentasi endpoint aplikasi.
 
 | Method | Endpoint | Middleware | Deskripsi |
 |---|---|---|---|
-| GET | `/admin/dashboard` | `auth`, `role:admin` | Menampilkan dashboard Admin |
+| GET | `/admin/dashboard` | `auth`, `role:admin` | Menampilkan dashboard Admin |\
+| GET | `/admin/kenadaraan` | `auth`, `role:admin` | Menampilkan dashboard Kendaraan |
 
 ### User Access (`auth`, `role:user`)
 
@@ -322,42 +323,6 @@ Pull Request akan otomatis diperbarui setelah push.
 6. Jangan menggunakan `git push --force` pada branch `main`.
 7. Jangan memasukkan file `.env` atau kredensial ke repository.
 
-## Git Workflow
-
-```text
-Repository Utama (upstream)
-          |
-          v
-     Fork Repository
-          |
-          v
-     Clone Repository
-          |
-          v
-    Sinkronisasi Main
-          |
-          v
-     Buat Branch Baru
-     (feature/login)
-          |
-          v
-      Coding & Commit
-          |
-          v
-    Push ke Repository Fork
-          |
-          v
-      Create Pull Request
-          |
-          v
-       Code Review
-          |
-          v
-     Approved & Merge
-          |
-          v
-  Repository Utama (main)
-```
 # Git Workflow (Direct Branch)
 
 Metode ini digunakan agar setiap contributor dapat bekerja pada branch masing-masing dalam satu repository utama tanpa menggunakan Fork maupun Pull Request.
