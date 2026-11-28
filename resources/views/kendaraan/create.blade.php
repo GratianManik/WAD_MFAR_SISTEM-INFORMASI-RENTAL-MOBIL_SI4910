@@ -10,7 +10,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
   {{-- Form --}}
-  <form action="{{ route('kendaraan.store') }}" method="POST" enctype="multipart/form-data"
+ <form action="{{ route('admin.kendaraan.store') }}" method="POST" enctype="multipart/form-data"
         class="lg:col-span-2 bg-white rounded-2xl shadow-sm p-6 space-y-4">
     @csrf
 

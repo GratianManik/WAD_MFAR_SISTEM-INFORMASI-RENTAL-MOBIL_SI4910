@@ -134,8 +134,12 @@ Dokumentasi endpoint aplikasi.
 
 | Method | Endpoint | Middleware | Deskripsi |
 |---|---|---|---|
-| GET | `/admin/dashboard` | `auth`, `role:admin` | Menampilkan dashboard Admin |\
+| GET | `/admin/dashboard` | `auth`, `role:admin` | Menampilkan dashboard Admin |
 | GET | `/admin/kenadaraan` | `auth`, `role:admin` | Menampilkan dashboard Kendaraan |
+| GET | `/admin/kenadaraan/create` | `auth`, `role:admin` | Menampilkan from input Kendaraan dan juga digunakann untuk menampilkan di list kendaraan |
+| POST | `/admin/kendaraan` | `auth`, `role:admin` | Mengirim form input ke database |
+
+
 
 ### User Access (`auth`, `role:user`)
 

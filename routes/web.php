@@ -23,6 +23,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 
         //Route Kendaraan
+        Route::get('/kendaraan', fn () => redirect()->route('admin.kendaraan.create'))->name('kendaraan.index');
         Route::get('/kendaraan/create', [KendaraanController::class, 'create'])->name('kendaraan.create');
         Route::post('/kendaraan', [KendaraanController::class, 'store'])->name('kendaraan.store');
     });

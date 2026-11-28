@@ -1,9 +1,39 @@
 @php
+    
+    $link = function (array $names) {
+        foreach ($names as $name) {
+            if (Route::has($name)) {
+                return route($name);
+            }
+        }
+        return '#';
+    };
+
     $menu = [
-        ['label' => 'Dashboard',    'active' => true,  'icon' => 'M3 12l9-9 9 9M5 10v10h14V10'],
-        ['label' => 'Kendaraan',    'active' => false, 'icon' => 'M5 17h14M6 17l1-6h10l1 6M8 17v2m8-2v2'],
-        ['label' => 'Driver',       'active' => false, 'icon' => 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0'],
-        ['label' => 'Paket Rental', 'active' => false, 'icon' => 'M20 7l-8-4-8 4v10l8 4 8-4V7z'],
+        [
+            'label'  => 'Dashboard',
+            'routes' => ['admin.dashboard', 'dashboard'],
+            'match'  => ['admin.dashboard', 'dashboard'],
+            'icon'   => 'M3 12l9-9 9 9M5 10v10h14V10',
+        ],
+        [
+            'label'  => 'Kendaraan',
+            'routes' => ['admin.kendaraan.index'],
+            'match'  => ['admin.kendaraan.*'],
+            'icon'   => 'M5 17h14M6 17l1-6h10l1 6M8 17v2m8-2v2',
+        ],
+        [
+            'label'  => 'Driver',
+            'routes' => [],
+            'match'  => [],
+            'icon'   => 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0',
+        ],
+        [
+            'label'  => 'Paket Rental',
+            'routes' => [],
+            'match'  => [],
+            'icon'   => 'M20 7l-8-4-8 4v10l8 4 8-4V7z',
+        ],
     ];
 
     $general = [
@@ -22,7 +52,7 @@
            lg:sticky lg:inset-auto lg:top-4 lg:z-auto lg:h-[calc(100vh-2rem)] lg:shrink-0 lg:self-start">
 
     {{-- Brand --}}
-    <a href="#" class="mb-8 flex items-center gap-3">
+    <a href="{{ $link($menu[0]['routes']) }}" class="mb-8 flex items-center gap-3">
         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-white">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 17l1-6h10l1 6M8 17v2m8-2v2"/>
@@ -35,10 +65,15 @@
     <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-widest text-black">Menu</p>
     <nav class="space-y-1">
         @foreach ($menu as $item)
-            <a href="#" @class([
+            @php
+                $isActive = ! empty($item['match']) && request()->routeIs(...$item['match']);
+            @endphp
+            <a href="{{ $link($item['routes']) }}"
+               @if($isActive) aria-current="page" @endif
+               @class([
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
-                'bg-amber-400 font-semibold text-white shadow-lg shadow-amber-400/30' => $item['active'],
-                'text-black hover:bg-stone-100' => ! $item['active'],
+                'bg-amber-400 font-semibold text-white shadow-lg shadow-amber-400/30' => $isActive,
+                'text-black hover:bg-stone-100' => ! $isActive,
             ])>
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}"/>
