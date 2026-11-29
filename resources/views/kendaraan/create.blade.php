@@ -3,7 +3,6 @@
 @section('content')
 @php
     $editing = isset($kendaraan);
-    // nilai input: old() dulu, kalau tidak ada pakai data kendaraan saat edit
     $v = fn ($field) => old($field, $editing ? $kendaraan->$field : '');
 @endphp
 
@@ -21,8 +20,6 @@
 @endif
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-
-  {{-- Form --}}
   <form action="{{ $editing ? route('admin.kendaraan.update', $kendaraan) : route('admin.kendaraan.store') }}"
         method="POST" enctype="multipart/form-data"
         class="space-y-5 rounded-2xl bg-white p-6 shadow-sm lg:col-span-2">
@@ -96,47 +93,42 @@
     </div>
   </form>
 
-  {{-- List kendaraan --}}
+
   <div class="rounded-2xl bg-white p-6 shadow-sm">
     <h2 class="mb-4 font-semibold">List Kendaraan</h2>
 
     <div class="space-y-3">
       @forelse($kendaraans as $k)
         <div @class([
-          'rounded-xl p-3',
-          'bg-slate-50' => ! ($editing && $kendaraan->id === $k->id),
+          'flex items-center justify-between gap-3 rounded-xl px-4 py-3',
+          'bg-slate-100' => ! ($editing && $kendaraan->id === $k->id),
           'bg-amber-50 ring-1 ring-amber-300' => $editing && $kendaraan->id === $k->id,
         ])>
-          <div class="flex items-center gap-3">
-            @if($k->foto)
-              <img src="{{ asset('storage/'.$k->foto) }}" alt="{{ $k->merk }}"
-                   class="h-12 w-16 shrink-0 rounded-lg object-cover">
-            @else
-              <div class="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-xs text-slate-400">
-                Tanpa foto
-              </div>
-            @endif
-
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-semibold">{{ $k->merk }}</p>
-              <p class="mt-0.5 inline-block rounded-md bg-white px-2 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
-                {{ $k->nomor_plat }}
-              </p>
-            </div>
+          
+          <div class="min-w-0">
+            <p class="truncate text-sm font-semibold">{{ $k->merk }}</p>
+            <p class="text-xs text-slate-500">{{ $k->nomor_plat }}</p>
           </div>
 
-          <div class="mt-3 flex gap-2">
+        
+          <div class="flex shrink-0 items-center gap-2">
             <a href="{{ route('admin.kendaraan.edit', $k) }}"
-               class="flex-1 rounded-lg bg-amber-400 py-1.5 text-center text-xs font-semibold text-white hover:bg-amber-500">
-              Edit
+               title="Edit" aria-label="Edit {{ $k->merk }}"
+               class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-amber-400 hover:text-white hover:ring-amber-400">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+              </svg>
             </a>
-            <form action="{{ route('admin.kendaraan.destroy', $k) }}" method="POST" class="flex-1"
-                  onsubmit="return confirm('Hapus kendaraan {{ $k->merk }} ({{ $k->nomor_plat }})? Data tidak bisa dikembalikan.')">
+
+            <form action="{{ route('admin.kendaraan.destroy', $k) }}" method="POST"
+                  onsubmit="return confirm(@js('Hapus kendaraan '.$k->merk.' ('.$k->nomor_plat.')? Data tidak bisa dikembalikan.'))">
               @csrf
               @method('DELETE')
-              <button type="submit"
-                      class="w-full rounded-lg bg-red-500 py-1.5 text-xs font-semibold text-white hover:bg-red-600">
-                Delete
+              <button type="submit" title="Delete" aria-label="Hapus {{ $k->merk }}"
+                      class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-red-500 hover:text-white hover:ring-red-500">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                </svg>
               </button>
             </form>
           </div>
