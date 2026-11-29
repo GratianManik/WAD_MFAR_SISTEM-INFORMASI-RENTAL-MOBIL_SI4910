@@ -26,6 +26,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         Route::get('/kendaraan', fn () => redirect()->route('admin.kendaraan.create'))->name('kendaraan.index');
         Route::get('/kendaraan/create', [KendaraanController::class, 'create'])->name('kendaraan.create');
         Route::post('/kendaraan', [KendaraanController::class, 'store'])->name('kendaraan.store');
+
+        Route::get('/kendaraan/{kendaraan}/edit', [KendaraanController::class, 'edit'])->name('kendaraan.edit');
+        Route::put('/kendaraan/{kendaraan}', [KendaraanController::class, 'update'])->name('kendaraan.update');
+        Route::delete('/kendaraan/{kendaraan}', [KendaraanController::class, 'destroy'])->name('kendaraan.destroy');
     });
 
 Route::middleware(['auth', 'role:user'])->group(function () {

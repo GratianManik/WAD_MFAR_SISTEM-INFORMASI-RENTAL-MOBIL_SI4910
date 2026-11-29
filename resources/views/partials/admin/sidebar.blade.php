@@ -51,7 +51,7 @@
     class="fixed inset-y-4 left-4 z-40 flex w-60 flex-col overflow-y-auto rounded-2xl bg-white p-5 text-black shadow-sm ring-1 ring-zinc-200/70 transition-transform
            lg:sticky lg:inset-auto lg:top-4 lg:z-auto lg:h-[calc(100vh-2rem)] lg:shrink-0 lg:self-start">
 
-    {{-- Brand --}}
+   
     <a href="{{ $link($menu[0]['routes']) }}" class="mb-8 flex items-center gap-3">
         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-white">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -61,7 +61,7 @@
         <span class="text-lg font-bold tracking-widest text-black">HITAM</span>
     </a>
 
-    {{-- Menu --}}
+    
     <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-widest text-black">Menu</p>
     <nav class="space-y-1">
         @foreach ($menu as $item)
@@ -83,7 +83,7 @@
         @endforeach
     </nav>
 
-    {{-- General --}}
+    
     <p class="mb-3 mt-8 px-3 text-[11px] font-semibold uppercase tracking-widest text-black">General</p>
     <nav class="space-y-1">
         @foreach ($general as $item)
@@ -96,7 +96,7 @@
         @endforeach
     </nav>
 
-    {{-- Kartu bantuan --}}
+ 
     <div class="mt-auto rounded-xl bg-stone-100 p-4">
         <p class="text-sm font-semibold text-black">Butuh bantuan?</p>
         <p class="mt-1 text-xs text-black/60">Hubungi tim support kapan saja.</p>
