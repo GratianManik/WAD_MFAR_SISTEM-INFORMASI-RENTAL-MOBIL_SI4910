@@ -53,9 +53,7 @@ Route::middleware('auth')->group(function () {
             ->except(['index', 'show']);
     });
 });
-
-
-
+    
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/user/dashboard', function () {
         return view('user.userdashboard');})->name('user.dashboard');
