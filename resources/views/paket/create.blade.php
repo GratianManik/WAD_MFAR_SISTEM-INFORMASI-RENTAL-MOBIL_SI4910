@@ -4,6 +4,7 @@
 
 @section('content')
 
+<h1>hallooo</h1>
 <div class="header-title">
     <div>
         <h1>Tambah Paket Rental</h1>
