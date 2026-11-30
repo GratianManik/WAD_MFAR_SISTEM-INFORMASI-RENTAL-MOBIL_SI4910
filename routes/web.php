@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\PaketRentalController;
+use App\Http\Controllers\BengkelController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -51,6 +52,16 @@ Route::middleware('auth')->group(function () {
         Route::resource('paket', PaketRentalController::class)
             ->parameters(['paket' => 'paket'])
             ->except(['index', 'show']);
+    });
+      Route::middleware('role:admin')->group(function () {
+        Route::resource('/bengkel', BengkelController::class)
+            ->except(['index', 'show']);
+    });
+
+    // ADMIN dan STAFF: boleh melihat daftar dan detail
+    Route::middleware('role:admin,staff')->group(function () {
+        Route::resource('/bengkel', BengkelController::class)
+            ->only(['index', 'show']);
     });
 });
     
