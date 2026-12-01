@@ -132,14 +132,26 @@ Dokumentasi endpoint aplikasi.
 
 ### Admin Access (`auth`, `role:admin`)
 
-| Method | Endpoint | Middleware | Deskripsi |
-|---|---|---|---|
-| GET | `/admin/dashboard` | `auth`, `role:admin` | Menampilkan dashboard Admin |
-| GET | `/admin/kenadaraan` | `auth`, `role:admin` | Menampilkan dashboard Kendaraan |
-| GET | `/admin/kenadaraan/create` | `auth`, `role:admin` | Menampilkan from input Kendaraan dan juga digunakann untuk menampilkan di list kendaraan |
-| POST | `/admin/kendaraan` | `auth`, `role:admin` | Mengirim form input ke database |
-
-
+| Method | Endpoint | Middleware | Nama Route | Deskripsi |
+|---|---|---|---|---|
+| GET | `/admin/dashboard` | `auth`, `role:admin` | `admin.dashboard` | Menampilkan dashboard admin |
+| GET | `/admin/driver` | `auth`, `role:admin` | `admin.driver.index` | Halaman placeholder Driver |
+| GET | `/admin/paket-rental` | `auth`, `role:admin` | `admin.paket.index` | Halaman placeholder Paket Rental |
+| GET | `/admin/settings` | `auth`, `role:admin` | `admin.settings` | Halaman placeholder Settings |
+| GET | `/admin/kontak` | `auth`, `role:admin` | `admin.kontak` | Halaman placeholder Kontak |
+| GET | `/admin/kendaraan` | `auth`, `role:admin` | `admin.kendaraan.index` | Redirect ke `/admin/kendaraan/create` |
+| GET | `/admin/kendaraan/create` | `auth`, `role:admin` | `admin.kendaraan.create` | Form input kendaraan sekaligus daftar kendaraan |
+| POST | `/admin/kendaraan` | `auth`, `role:admin` | `admin.kendaraan.store` | Menyimpan kendaraan baru |
+| GET | `/admin/kendaraan/{kendaraan}/edit` | `auth`, `role:admin` | `admin.kendaraan.edit` | Form edit kendaraan |
+| PUT/PATCH | `/admin/kendaraan/{kendaraan}` | `auth`, `role:admin` | `admin.kendaraan.update` | Memperbarui kendaraan |
+| DELETE | `/admin/kendaraan/{kendaraan}` | `auth`, `role:admin` | `admin.kendaraan.destroy` | Menghapus kendaraan |
+| GET | `/admin/bengkel` | `auth`, `role:admin,staff` | `admin.bengkel.index` | Daftar bengkel |
+| GET | `/admin/bengkel/{bengkel}` | `auth`, `role:admin,staff` | `admin.bengkel.show` | Detail bengkel |
+| GET | `/admin/bengkel/create` | `auth`, `role:admin` | `admin.bengkel.create` | Form tambah bengkel |
+| POST | `/admin/bengkel` | `auth`, `role:admin` | `admin.bengkel.store` | Menyimpan bengkel |
+| GET | `/admin/bengkel/{bengkel}/edit` | `auth`, `role:admin` | `admin.bengkel.edit` | Form edit bengkel |
+| PUT/PATCH | `/admin/bengkel/{bengkel}` | `auth`, `role:admin` | `admin.bengkel.update` | Memperbarui bengkel |
+| DELETE | `/admin/bengkel/{bengkel}` | `auth`, `role:admin` | `admin.bengkel.destroy` | Menghapus bengkel |
 
 ### User Access (`auth`, `role:user`)
 
