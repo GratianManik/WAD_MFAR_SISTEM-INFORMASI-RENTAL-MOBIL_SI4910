@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kendaraan;
+use App\Models\Bengkel;
+use App\Models\PaketRental;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -11,9 +13,9 @@ class DashboardController extends Controller
     {
         $stats = [
             'kendaraan' => Kendaraan::count(),
-            'driver'    => 0, 
-            'paket'     => 0, 
             'booking'   => 0, 
+            'paket'     => PaketRental::count(), 
+            'driver'    => Bengkel::count(), 
         ];
 
         return view('admin.dashboard', compact('stats'));

@@ -30,10 +30,17 @@
         ],
         [
             'label'  => 'Paket Rental',
-            'routes' => [],
-            'match'  => [],
+            'routes' => ['paket.index'],
+            'match'  => ['paket.index*'],
             'icon'   => 'M20 7l-8-4-8 4v10l8 4 8-4V7z',
         ],
+         [
+            'label'  => 'Bengkel',
+            'routes' => ['bengkel.index'],
+            'match'  => ['bengkel.index*'],
+            'icon'   => 'M20 7l-8-4-8 4v10l8 4 8-4V7z',
+        ],
+
     ];
 
     $general = [
@@ -97,11 +104,11 @@
     </nav>
 
  
-    <div class="mt-auto rounded-xl bg-stone-100 p-4">
+    {{-- <div class="mt-auto rounded-xl bg-stone-100 p-4">
         <p class="text-sm font-semibold text-black">Butuh bantuan?</p>
         <p class="mt-1 text-xs text-black/60">Hubungi tim support kapan saja.</p>
         <a href="#" class="mt-3 block rounded-lg bg-amber-400 py-2 text-center text-xs font-semibold text-white transition hover:bg-amber-500">
             Hubungi Kami
         </a>
-    </div>
+    </div> --}}
 </aside>

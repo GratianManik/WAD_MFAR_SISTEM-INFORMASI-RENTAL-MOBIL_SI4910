@@ -48,9 +48,7 @@ class KendaraanController extends Controller
     {
         $data = $request->validate([
             'merk'            => 'required|string|max:255',
-            'nomor_plat'      => [
-                'required', 'string', 'max:20',
-                Rule::unique('kendaraans', 'nomor_plat')->ignore($kendaraan->id),
+            'nomor_plat'      => ['required', 'string', 'max:20',Rule::unique('kendaraans', 'nomor_plat')->ignore($kendaraan->id),
             ],
             'tahun_pembuatan' => 'required|digits:4',
             'tipe_transmisi'  => 'required|in:Manual,Automatic',
