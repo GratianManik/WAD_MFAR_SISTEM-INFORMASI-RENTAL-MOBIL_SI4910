@@ -24,8 +24,8 @@
         ],
         [
             'label'  => 'Driver',
-            'routes' => [],
-            'match'  => [],
+            'routes' => ['drivers.index'],
+            'match'  => ['drivers.index*'],
             'icon'   => 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0',
         ],
         [

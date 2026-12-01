@@ -5,6 +5,7 @@ use App\Http\Controllers\BengkelController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\PaketRentalController;
+use App\Http\Controllers\DriverController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -52,6 +53,8 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin,staff')->group(function () {
         Route::resource('bengkel', BengkelController::class)->only(['index', 'show']);
     });
+      
+    Route::resource('drivers', DriverController::class)->middleware('role:admin');
 });
 
 
