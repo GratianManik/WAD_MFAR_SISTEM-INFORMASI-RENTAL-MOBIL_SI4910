@@ -7,6 +7,9 @@ use App\Http\Controllers\DriverController;
 use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\PaketRentalController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SewaController;
+
+
 
 Route::view('/', 'welcome')->name('home');
 
@@ -43,9 +46,13 @@ Route::middleware('auth')->group(function () {
 });
 
 // User
-Route::view('/user/dashboard', 'user.userdashboard')
-    ->middleware(['auth', 'role:user'])
-    ->name('user.dashboard');
+Route::get('/user/dashboard', [SewaController::class, 'index'])->middleware(['auth', 'role:user'])->name('user.dashboard');
+Route::get('/sewa', [SewaController::class, 'index'])->name('sewa.index');
+Route::middleware('auth')->group(function () {
+    Route::get('/sewa/{kendaraan}', [SewaController::class, 'show'])->name('sewa.show');
+    Route::post('/sewa/{kendaraan}', [SewaController::class, 'store'])->name('sewa.store');
+});
+ 
 
     
 Route::get('/api/kendaraan', function () {
