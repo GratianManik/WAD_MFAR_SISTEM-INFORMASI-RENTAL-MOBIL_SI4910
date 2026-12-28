@@ -1,6 +1,13 @@
 @extends('layouts.user')
 
 @section('main_class', '')
+@section('nav_extra')
+  {{-- <a href="#ketentuan">Ketentuan</a> --}}
+   <a href="{{ route('sewa.riwayat') }}"
+       class="text-sm font-medium text-zinc-600 hover:text-blue-600">
+        Riwayat Penyewaan
+    </a>
+@endsection
 
 @section('topbar')
   <div class="mx-5 my-3 flex max-w-md items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 py-1 pl-3 pr-1 focus-within:border-blue-500 focus-within:bg-white">

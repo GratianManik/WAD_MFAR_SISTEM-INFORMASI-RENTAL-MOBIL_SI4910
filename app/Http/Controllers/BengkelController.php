@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 
 class BengkelController extends Controller
 {
-    // READ: daftar bengkel + pencarian + pagination
+   
     public function index(Request $request)
     {
         $q = $request->query('q');
@@ -26,13 +26,13 @@ class BengkelController extends Controller
         return view('bengkel.index', compact('bengkels', 'q'));
     }
 
-    // CREATE: tampilkan form
+   
     public function create()
     {
         return view('bengkel.create');
     }
 
-    // CREATE: simpan data
+   
     public function store(Request $request)
     {
         $data = $request->validate($this->rules(), $this->messages());
@@ -43,19 +43,18 @@ class BengkelController extends Controller
             ->with('sukses', "Bengkel \"{$data['nama_bengkel']}\" berhasil ditambahkan.");
     }
 
-    // READ: detail satu bengkel
+    
     public function show(Bengkel $bengkel)
     {
         return view('bengkel.show', compact('bengkel'));
     }
 
-    // UPDATE: tampilkan form edit
+   
     public function edit(Bengkel $bengkel)
     {
         return view('bengkel.edit', compact ('bengkel'));
     }
 
-    // UPDATE: simpan perubahan
     public function update(Request $request, Bengkel $bengkel)
     {
         $data = $request->validate($this->rules(), $this->messages());
@@ -66,7 +65,7 @@ class BengkelController extends Controller
             ->with('sukses', "Data bengkel \"{$bengkel->nama_bengkel}\" berhasil diperbarui.");
     }
 
-    // DELETE
+   
     public function destroy(Bengkel $bengkel)
     {
         $nama = $bengkel->nama_bengkel;

@@ -14,7 +14,6 @@ class SewaController extends Controller
 {
     public function index(Request $request)
     {
-        
         $harga = PaketRental::select('harga')->whereColumn(
             (new PaketRental)->getQualifiedKeyName(),
             (new Kendaraan)->qualifyColumn('paket_rental_id')
@@ -45,6 +44,16 @@ class SewaController extends Controller
         abort_unless($kendaraan->paketRental, 404);
 
         return view('sewa.show', compact('kendaraan'));
+    }
+    public function riwayat()
+    
+    {
+    $penyewaans = Penyewaan::with('kendaraan')
+        ->where('user_id', auth()->id())
+        ->latest()
+        ->paginate(10);
+
+    return view('sewa.riwayat', compact('penyewaans'));
     }
 
     public function store(Request $request, Kendaraan $kendaraan)
@@ -81,6 +90,7 @@ class SewaController extends Controller
                 'tanggal_selesai' => $selesai,
                 'nama_paket' => $paket->nama_paket,
                 'total_harga' => $paket->harga,
+                'status' => 'menunggu',
             ]);
         });
 

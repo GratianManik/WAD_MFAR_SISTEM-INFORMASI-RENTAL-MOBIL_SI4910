@@ -2,6 +2,10 @@
 
 @section('nav_extra')
   {{-- <a href="#ketentuan">Ketentuan</a> --}}
+   <a href="{{ route('sewa.riwayat') }}"
+       class="text-sm font-medium text-zinc-600 hover:text-blue-600">
+        Riwayat Penyewaan
+    </a>
 @endsection
 
 @section('main_class', '')

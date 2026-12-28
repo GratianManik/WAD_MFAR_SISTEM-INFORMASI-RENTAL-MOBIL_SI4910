@@ -34,13 +34,23 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 // User
+// User
 Route::middleware(['auth', 'role:user'])->group(function () {
-    Route::get('/user/dashboard', [SewaController::class, 'index'])->name('user.dashboard');
+    Route::get('/user/dashboard', [SewaController::class, 'index'])
+        ->name('user.dashboard');
 
     Route::prefix('sewa')->name('sewa.')->group(function () {
-        Route::get('/', [SewaController::class, 'index'])->name('index');
-        Route::get('/{kendaraan}', [SewaController::class, 'show'])->name('show');
-        Route::post('/{kendaraan}', [SewaController::class, 'store'])->name('store');
+        Route::get('/', [SewaController::class, 'index'])
+            ->name('index');
+
+        Route::get('/riwayat', [SewaController::class, 'riwayat'])
+            ->name('riwayat');
+
+        Route::get('/{kendaraan}', [SewaController::class, 'show'])
+            ->name('show');
+
+        Route::post('/{kendaraan}', [SewaController::class, 'store'])
+            ->name('store');
     });
 });
 
